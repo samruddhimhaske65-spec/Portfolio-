@@ -1,26 +1,303 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Core Brand Palette */
+  --bg-primary: #080a12;
+  --bg-secondary: #101525;
+  --bg-surface-elevated: #151c30;
+
+  --accent-primary: #8b5cf6;
+  --accent-primary-hover: #7c3aed;
+  --accent-secondary: #3b82f6;
+  --accent-secondary-hover: #2563eb;
+
+  /* Named aliases for clarity and compatibility */
+  --accent-purple: var(--accent-primary);
+  --accent-purple-hover: var(--accent-primary-hover);
+  --accent-blue: var(--accent-secondary);
+  --accent-blue-hover: var(--accent-secondary-hover);
+
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+
+  --border-default: #252b3b;
+  --border-strong: #333c54;
+  --border-accent: rgba(139, 92, 246, 0.42);
+
+  /* Subtle Purple-to-Blue Gradients */
+  --gradient-accent: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  --gradient-button: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+  --gradient-accent-soft: linear-gradient(135deg,
+      rgba(139, 92, 246, 0.14) 0%,
+      rgba(59, 130, 246, 0.14) 100%);
+
+  /* Subtle Glows & Elevation */
+  --glow-purple: 0 0 28px rgba(139, 92, 246, 0.2);
+  --glow-blue: 0 0 28px rgba(59, 130, 246, 0.16);
+  --glow-accent: 0 0 36px rgba(139, 92, 246, 0.16), 0 0 24px rgba(59, 130, 246, 0.12);
+  --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+
+  /* Consistent Spacing & Radius */
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.25rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Surfaces */
+  --color-background: var(--bg-primary);
+  --color-surface: var(--bg-secondary);
+  --color-surface-elevated: var(--bg-surface-elevated);
+
+  /* Text */
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-subtle: var(--text-tertiary);
+
+  /* Accents (Primary: Purple, Secondary: Blue) */
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-primary-hover: var(--accent-primary-hover);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-secondary-hover: var(--accent-secondary-hover);
+
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-purple-hover: var(--accent-purple-hover);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-blue-hover: var(--accent-blue-hover);
+
+  /* Borders */
+  --color-border: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  /* Radii */
+  --radius-control: var(--radius-control);
+  --radius-card: var(--radius-card);
+  --radius-panel: var(--radius-panel);
+
+  /* Shadows & Glows */
+  --shadow-card: var(--shadow-card);
+  --shadow-glow-purple: var(--glow-purple);
+  --shadow-glow-blue: var(--glow-blue);
+  --shadow-glow-accent: var(--glow-accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    min-height: 100svh;
+    background-color: var(--bg-primary);
+    background-image:
+      radial-gradient(ellipse 60% 45% at 15% 0%,
+        rgba(139, 92, 246, 0.12),
+        transparent 65%),
+      radial-gradient(ellipse 55% 40% at 85% 5%,
+        rgba(59, 130, 246, 0.1),
+        transparent 65%);
+    background-repeat: no-repeat;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Clear Heading Hierarchy */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--text-primary);
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+
+  p {
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background-color: rgba(139, 92, 246, 0.35);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  /* Subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border-default);
+    border-radius: 9999px;
+    border: 2px solid var(--bg-primary);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--border-strong);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+
+  /* Responsive Layout Container & Vertical Rhythm */
+  .container-portfolio {
+    width: 100%;
+    max-width: 72rem;
+    /* 1152px */
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-portfolio {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-portfolio {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .section-padding {
+    padding-block: 4.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .section-padding {
+      padding-block: 5.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-block: 7rem;
+    }
+  }
+
+  /* Reusable Surfaces */
+  .surface-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .surface-card-interactive {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 220ms ease,
+      background-color 220ms ease,
+      box-shadow 220ms ease,
+      transform 220ms ease;
+  }
+
+  .surface-card-interactive:hover {
+    background: var(--bg-surface-elevated);
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-card), var(--glow-accent);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .surface-card-interactive {
+      transition:
+        border-color 180ms ease,
+        background-color 180ms ease,
+        box-shadow 180ms ease;
+    }
+
+    .surface-card-interactive:hover {
+      transform: none;
+    }
+  }
+
+  .glass-surface {
+    background: rgba(16, 21, 37, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-default);
+  }
+
+  /* Subtle Technical Grid Overlay (masked fade) */
+  .bg-subtle-grid {
+    background-image:
+      linear-gradient(to right, rgba(37, 43, 59, 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(37, 43, 59, 0.45) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%,
+        #000 20%,
+        transparent 80%);
+  }
+
+  /* Gradient & Glow Accents */
+  .text-gradient {
+    background-image: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .accent-line {
+    background-image: var(--gradient-accent);
+  }
+
+  .glow-purple {
+    box-shadow: var(--glow-purple);
+  }
+
+  .glow-blue {
+    box-shadow: var(--glow-blue);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  /* Subtle Section Divider */
+  .divider-gradient {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(139, 92, 246, 0.35) 35%,
+        rgba(59, 130, 246, 0.35) 65%,
+        transparent 100%);
+  }
 }
