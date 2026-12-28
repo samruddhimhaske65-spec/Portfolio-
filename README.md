@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Samruddhi Mhaske – Personal Portfolio
 
-## Getting Started
+Welcome to my personal portfolio website!
 
-First, run the development server:
+I am a Third-Year Electronics and Telecommunication Engineering student interested in software development, full-stack web development, Artificial Intelligence, IoT and Embedded Systems.
+
+This portfolio showcases my technical skills, academic projects, technical activities and areas of interest.
+
+## 🌐 Live Website
+
+**Portfolio:** https://samruddhi-portfolio-beta.vercel.app/
+
+## ✨ Features
+
+- Modern and responsive user interface
+- Dark-themed design with gradient effects
+- Animated hero section and designation text
+- About Me and Education sections
+- Technical Skills categorized by domain
+- Academic and technical project showcase
+- Experience and technical activities
+- Areas of technical interest
+- Contact section with email and social links
+- Responsive navigation for mobile and desktop
+
+## 🛠️ Technologies Used
+
+- Next.js
+- React.js
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lucide React
+
+## 📂 Project Structure
+
+```text
+portfolio-site/
+├── app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── about/
+│   ├── contact/
+│   ├── education/
+│   ├── experience/
+│   ├── hero/
+│   ├── layout/
+│   ├── projects/
+│   ├── services/
+│   ├── skills/
+│   └── ui/
+├── lib/
+├── public/
+│   └── profile.jpeg
+├── package.json
+└── README.md
+```
+
+## 🚀 Run Locally
+
+To run this project on your computer:
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/samruddhimhaske65-spec/Portfolio-.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd Portfolio-
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](https://samruddhi-portfolio-beta.vercel.app/) with your browser to see the result.
+### 5. Open in your browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+After starting the development server, visit:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+http://localhost:3000
 
-## Learn More
+**Live Portfolio:**  
+https://samruddhi-portfolio-beta.vercel.app/
 
-To learn more about Next.js, take a look at the following resources:
+Visit:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+http://localhost:3000
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📬 Contact
 
-## Deploy on Vercel
+**Samruddhi Mhaske**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Email: samruddhimhaske65@gmail.com
+- LinkedIn: https://www.linkedin.com/in/samruddhi-mhaske-878b7b377
+- GitHub: https://github.com/samruddhimhaske65-spec
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Deployment
+
+This portfolio is deployed using Vercel and connected to GitHub for automatic deployments.
+
+---
+
+Developed by **Samruddhi Mhaske**.
